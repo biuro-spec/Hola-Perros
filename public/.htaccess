@@ -45,3 +45,9 @@ RewriteRule ^(.*)$ https://holaperros.pl/$1 [R=301,L]
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
+
+# Wyjatki ModSecurity serwera CyberFolks s75 dla botow wyszukiwarek AI (ChatGPT, Perplexity, Claude): bez nich limit
+# "RATELIMITED GLOBAL" daje im 429. Numery od supportu CyberFolks 20-21.12.2026; ta sama lista na wszystkich domenach konta.
+<IfModule security2_module>
+SecRuleRemoveById 8800128 8800153 8800154 8800156 8800158 8800206 8800208 8800212 8800233 8800238
+</IfModule>
